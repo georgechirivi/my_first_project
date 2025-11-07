@@ -1,0 +1,48 @@
+"""
+¿Cómo se crean y utilizan los templates en Django?
+Los templates son archivos HTML que reciben datos de las vistas. 
+Para que Django los reconozca, creamos una carpeta llamada templates dentro de nuestra aplicación 
+y luego otra con el nombre de la aplicación. Dentro, creamos el archivo carlist.html.
+
+¿Cómo se conectan las vistas y templates en Django?
+Pasamos los datos desde la vista al template usando un contexto. 
+En el template, usamos etiquetas Django para iterar sobre los datos y mostrarlos.
+"""
+
+{% for car in car_list %}
+    
+{{ car.title }}
+
+{% endfor %}
+
+
+<html>
+<head>
+    <title>Car Listtitle>
+head>
+<body>
+    <h1>Lista de Carrosh1>
+    <ul>
+    {% for car in car_list %}
+        <li>{{ car.title }}li>
+    {% endfor %}
+    ul>
+body>
+html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car List</title>
+</head>
+<body>
+    <h1>Esta es la lista de carros</h1>
+    <ul>
+        {% for car in car_list %}
+            <li>{{car.title}}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
