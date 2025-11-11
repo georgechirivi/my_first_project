@@ -1,4 +1,22 @@
+
 """
+¿Cómo se configuran las URLs en Django?
+Creamos un archivo urls.py en nuestra aplicación y definimos la ruta para nuestra vista. 
+Luego, incluimos esta configuración en el archivo urls.py principal del proyecto.
+
+from django.urls import path
+from .views import myView
+
+urlpatterns = [
+    path('carlist/', myView, name='carlist'),
+]
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('myFirstApp/', include('myFirstApp.urls')),
+]
 URL configuration for my_first_project project.
 
 The `urlpatterns` list routes URLs to views. For more information please see:
@@ -16,7 +34,9 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from my_first_app.views import my_view
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('car-list', my_view)
 ]

@@ -30,6 +30,17 @@ ALLOWED_HOSTS = []
 
 # Application definition
 
+"""
+¿Cómo se registran las aplicaciones en Django?
+Para que Django reconozca nuestra nueva aplicación, 
+debemos agregarla a la lista INSTALLED_APPS en el archivo settings.py.
+
+INSTALLED_APPS = [
+    ...
+    'myFirstApp',
+]
+"""
+
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -37,6 +48,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'my_first_app',
 ]
 
 MIDDLEWARE = [
